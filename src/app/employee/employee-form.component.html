@@ -1,0 +1,107 @@
+<div class="form-page">
+
+  <div class="form-card">
+
+    <!-- Header -->
+    <div class="form-header">
+      <a routerLink="/employees" class="back-btn" title="Back to list">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <div>
+        <h1 class="form-title">{{ pageTitle() }}</h1>
+        <p class="form-subtitle">
+          @if (isEditMode()) { Update the employee's information below. }
+          @else { Fill in the details to add a new team member. }
+        </p>
+      </div>
+    </div>
+
+    <!-- Success State -->
+    @if (submitSuccess()) {
+      <div class="success-banner">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        {{ isEditMode() ? 'Employee updated!' : 'Employee added!' }} Redirecting…
+      </div>
+    }
+
+    <!-- Form -->
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+      <div class="form-grid">
+
+        <!-- First Name -->
+        <div class="field">
+          <label class="field-label" for="firstName">First Name <span class="req">*</span></label>
+          <input id="firstName" type="text" formControlName="firstName"
+            class="field-input" [class.error]="isInvalid('firstName')" placeholder="e.g. Sara" />
+          @if (isInvalid('firstName')) {
+            <span class="field-error">{{ getError('firstName') }}</span>
+          }
+        </div>
+
+        <!-- Last Name -->
+        <div class="field">
+          <label class="field-label" for="lastName">Last Name <span class="req">*</span></label>
+          <input id="lastName" type="text" formControlName="lastName"
+            class="field-input" [class.error]="isInvalid('lastName')" placeholder="e.g. Ahmed" />
+          @if (isInvalid('lastName')) {
+            <span class="field-error">{{ getError('lastName') }}</span>
+          }
+        </div>
+
+        <!-- Email -->
+        <div class="field field-full">
+          <label class="field-label" for="email">Email Address <span class="req">*</span></label>
+          <input id="email" type="email" formControlName="email"
+            class="field-input" [class.error]="isInvalid('email')" placeholder="e.g. sara@company.io" />
+          @if (isInvalid('email')) {
+            <span class="field-error">{{ getError('email') }}</span>
+          }
+        </div>
+
+        <!-- Department -->
+        <div class="field">
+          <label class="field-label" for="department">Department <span class="req">*</span></label>
+          <select id="department" formControlName="department"
+            class="field-input" [class.error]="isInvalid('department')">
+            <option value="" disabled>Select department…</option>
+            @for (dept of departments; track dept) {
+              <option [value]="dept">{{ dept }}</option>
+            }
+          </select>
+          @if (isInvalid('department')) {
+            <span class="field-error">{{ getError('department') }}</span>
+          }
+        </div>
+
+        <!-- Salary -->
+        <div class="field">
+          <label class="field-label" for="salary">
+            Salary (USD)
+            <span class="optional">optional</span>
+          </label>
+          <input id="salary" type="number" formControlName="salary"
+            class="field-input" [class.error]="isInvalid('salary')" placeholder="e.g. 80000" min="0" />
+          @if (isInvalid('salary')) {
+            <span class="field-error">{{ getError('salary') }}</span>
+          }
+        </div>
+
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <a routerLink="/employees" class="btn btn-ghost">Cancel</a>
+        <button type="submit" class="btn btn-primary" [disabled]="isSubmitting()">
+          @if (isSubmitting()) {
+            <span class="spinner"></span>
+            Saving…
+          } @else {
+            {{ submitLabel() }}
+          }
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
